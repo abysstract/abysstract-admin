@@ -30,6 +30,7 @@
 
 - [配置说明](docs/configuration.md#迁移版本的顺序)：`admin-migrations sync` 与预先命名的业务迁移之间的版本顺序规则。
 - [配置说明](docs/configuration.md#应用自己的配置)：`adminconfig.Load()` 之后用 `os.Getenv` 读取放在 `.env` 中的应用配置，以及读取的时机和命名建议。
+- [后台设计规范](frontend/packages/admin-core/DESIGN.md)新增原则「让布局说话」：分组、顺序、对齐和留白已经说明关系时，不再给卡片、区块、字段配副标题或说明行。
 
 ## [0.7.1] - 2026-11-17
 
