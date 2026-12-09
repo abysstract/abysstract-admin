@@ -140,6 +140,29 @@
 
 `delete` 同时控制单条删除和批量删除。目前只能三项一起关闭，只关闭其中一部分时 `generate` 报错。页面文件只在首次生成时创建：给已有资源关闭写操作后，页面仍引用已删除的新增、编辑类型，需要改成只读模式（参照新生成的页面），或删除页面文件后重新执行 `generate`。已分配的 `add`、`edit`、`remove` 权限在 `module update` 同步菜单后移除。
 
+#### 只禁止其中一部分写操作
+
+例如只禁止删除（主数据用停用代替删除）、只允许新增（流水、审核记录），或只允许修改（迁移预置的配置行）。在 `standardOperations` 支持任意组合之前（[#28](https://github.com/abysstract/abysstract-admin/issues/28)），保留标准写操作，分两处处理：
+
+1. 在资源的 `configure<Resource>` 中，用对应的 `Before*` Hook 拒绝请求。Hook 返回带 Connect 错误码的错误时，生成的 Controller 原样返回给前端，页面显示其中的文字：
+
+   ```go
+   func configureEntry(rt module.Runtime, deps gen.EntryControllerDeps) gen.EntryControllerDeps {
+       deny := connect.NewError(connect.CodeFailedPrecondition, errors.New("记录不能删除，请改为停用"))
+       deps.Hooks = &resource.HookSet[model.NotesEntry]{
+           BeforeDelete:      func(context.Context, resource.Tx, *model.NotesEntry) error { return deny },
+           BeforeBatchDelete: func(context.Context, resource.Tx, []*model.NotesEntry) error { return deny },
+       }
+       return deps
+   }
+   ```
+
+   禁止删除时 `BeforeDelete` 和 `BeforeBatchDelete` 都要设置；禁止修改用 `BeforeUpdate`，禁止新增用 `BeforeCreate`。已有 Hook 时在同一个 `HookSet` 中补充，不要整体替换。
+
+2. 在角色管理中不给业务角色分配对应的权限（`add`、`edit` 或 `remove`），这些角色就看不到对应的按钮。
+
+Hook 是唯一可靠的限制：超级管理员拥有全部权限，仍会看到按钮，点击后收到上面的错误提示；RPC 和权限也仍然生成。
+
 ## 后端服务与前端页面
 
 后端模块通过 `NewModule() (module.Definition, error)` 返回定义。`Services` 声明服务描述，`Permissions` 注册操作权限；`Create` 使用 `module.Runtime` 创建 Controller、Adapter 并提供实际服务注册。手写 `module.go` 调用生成的模块创建函数，专用服务在此组合。应用的 `internal/app/modules.go` 调用生成的 `selectedModules()` 取得已安装模块。
