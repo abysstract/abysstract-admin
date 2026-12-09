@@ -7,6 +7,16 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-10
+
+Go 模块与 `@abysstract/admin-core`、`@abysstract/admin-proto` 同步发布 0.8.0。补齐业务模块常用的配置能力：同源部署、只读和只在新增时填写的字段、关闭标准写操作、隐藏菜单（详情页有独立地址），列表的筛选条件写进地址。没有数据库迁移，系统 Proto 没有变化。
+
+升级时注意：
+
+- **React 19.2+**：`@abysstract/admin-core` 不再声明支持 React 18。仍在 React 18 上的应用，先把 `react`、`react-dom` 升级到 19.2 或更新版本。
+- **菜单 `visible = 2`**：登录后的菜单接口会返回 `visible = 2` 的菜单，并为它们注册路由。已有数据中手工把 `visible` 设为 `2` 来完全隐藏的菜单，升级前改为停用状态。
+- 其余是新增选项，不改变已有配置的行为。
+
 ### Added
 
 - `host.apiBaseUrl` 接受以 `/` 开头的同源路径（如 `/` 或 `/api`），按 `window.location` 解析，同一份前端构建可以部署在任何域名下。自带后台的生产构建未设置 `VITE_API_BASE` 时使用 `/`（原来启动报错）。反向代理需要转发的路径见[同源部署](docs/deployment.md#同源部署反向代理)。
@@ -217,7 +227,8 @@ Go 模块与 `@abysstract/admin-core`、`@abysstract/admin-proto` 同步发布 0
 
 - `modelgen` 按 `<前缀>_` 边界选择模块表，`tablePrefix` 不带下划线时不再选中其他模块的表。
 
-[Unreleased]: https://github.com/abysstract/abysstract-admin/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/abysstract/abysstract-admin/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/abysstract/abysstract-admin/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/abysstract/abysstract-admin/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/abysstract/abysstract-admin/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/abysstract/abysstract-admin/compare/v0.5.0...v0.6.0
