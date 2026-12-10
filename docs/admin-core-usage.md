@@ -7,7 +7,7 @@
 Go 模块路径是 `github.com/abysstract/abysstract-admin`，`go.mod` 位于仓库根目录，代码位于 `backend/`。在业务应用中添加依赖：
 
 ```bash
-go get github.com/abysstract/abysstract-admin@v0.7.1
+go get github.com/abysstract/abysstract-admin@v0.8.0
 ```
 
 Go 模块与 npm 包共用同一个版本 tag（`vX.Y.Z`），升级时把 Go 依赖和两个前端包调整到同一版本。Go 模块的首个版本是 `v0.2.0`；`v0.1.0` 只发布了前端包。
@@ -122,7 +122,7 @@ npm install @abysstract/admin-core @abysstract/admin-proto \
   react@^19 react-dom@^19 react-router-dom@^6
 ```
 
-peer 依赖要带上版本号。admin-core 要求 antd 6、`@ant-design/icons` 6、React 18 或 19、React Router 6。`@ant-design/pro-components` 3 目前只有预发布版，admin-core 精确锁定一个版本，不写版本时 npm 会装 2.x，安装会因 `ERESOLVE` 失败；pro-components 3 要求 Node.js 22.12+。精确的版本范围以 `@abysstract/admin-core` 的 `package.json` 中 `peerDependencies` 为准。
+peer 依赖要带上版本号。admin-core 要求 antd 6、`@ant-design/icons` 6、React 19.2+、React Router 6。`@ant-design/pro-components` 3 目前只有预发布版，admin-core 精确锁定一个版本，不写版本时 npm 会装 2.x，安装会因 `ERESOLVE` 失败；pro-components 3 要求 Node.js 22.12+。精确的版本范围以 `@abysstract/admin-core` 的 `package.json` 中 `peerDependencies` 为准。
 
 `@abysstract/admin-core` 固定依赖同版本的 `@abysstract/admin-proto`，升级时两个包一起升级。
 

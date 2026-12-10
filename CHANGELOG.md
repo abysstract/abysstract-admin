@@ -7,6 +7,16 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-10
+
+Go 模块与 `@abysstract/admin-core`、`@abysstract/admin-proto` 同步发布 0.8.0。补齐业务模块常用的配置能力：同源部署、只读和只在新增时填写的字段、关闭标准写操作、隐藏菜单（详情页有独立地址），列表的筛选条件写进地址。没有数据库迁移，系统 Proto 没有变化。
+
+升级时注意：
+
+- **React 19.2+**：`@abysstract/admin-core` 不再声明支持 React 18。仍在 React 18 上的应用，先把 `react`、`react-dom` 升级到 19.2 或更新版本。
+- **菜单 `visible = 2`**：登录后的菜单接口会返回 `visible = 2` 的菜单，并为它们注册路由。已有数据中手工把 `visible` 设为 `2` 来完全隐藏的菜单，升级前改为停用状态。
+- 其余是新增选项，不改变已有配置的行为。
+
 ### Added
 
 - `host.apiBaseUrl` 接受以 `/` 开头的同源路径（如 `/` 或 `/api`），按 `window.location` 解析，同一份前端构建可以部署在任何域名下。自带后台的生产构建未设置 `VITE_API_BASE` 时使用 `/`（原来启动报错）。反向代理需要转发的路径见[同源部署](docs/deployment.md#同源部署反向代理)。
@@ -19,6 +29,7 @@
 
 ### Changed
 
+- **破坏性**：`@abysstract/admin-core` 的 peer 依赖 `react`、`react-dom` 从 `^18.3.0 || ^19.0.0` 收窄为 `^19.2.0`。0.7.0 起框架已按 React 19 开发和测试；仍在 React 18 上的应用需要先升级 React。
 - **破坏性（少见）**：登录后的菜单接口除 `visible = 1` 外也返回 `visible = 2` 的目录和页面（新的“隐藏菜单”：有路由，不进侧边栏）。已有数据中把 `visible` 手工设为 `2` 表示“完全隐藏”的菜单，升级后会注册路由（仍检查权限、仍不显示在侧边栏）；要完全停用这类菜单，把状态改为停用。
 - `module resource` 用列注释的第一个分句作为字段的初始 `label`（如 `COMMENT '卡片编号，全局唯一'` 得到“卡片编号”），没有注释时仍用列名。只影响新创建的资源 JSON。
 
@@ -30,6 +41,8 @@
 
 - [配置说明](docs/configuration.md#迁移版本的顺序)：`admin-migrations sync` 与预先命名的业务迁移之间的版本顺序规则。
 - [配置说明](docs/configuration.md#应用自己的配置)：`adminconfig.Load()` 之后用 `os.Getenv` 读取放在 `.env` 中的应用配置，以及读取的时机和命名建议。
+- [只禁止其中一部分写操作](docs/module-guide.md#只禁止其中一部分写操作)：`standardOperations` 支持任意组合之前，用 `Before*` Hook 拒绝并且不分配对应权限。
+- [后台设计规范](frontend/packages/admin-core/DESIGN.md)新增原则「让布局说话」：分组、顺序、对齐和留白已经说明关系时，不再给卡片、区块、字段配副标题或说明行。
 
 ## [0.7.1] - 2026-11-17
 
@@ -214,7 +227,8 @@ Go 模块与 `@abysstract/admin-core`、`@abysstract/admin-proto` 同步发布 0
 
 - `modelgen` 按 `<前缀>_` 边界选择模块表，`tablePrefix` 不带下划线时不再选中其他模块的表。
 
-[Unreleased]: https://github.com/abysstract/abysstract-admin/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/abysstract/abysstract-admin/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/abysstract/abysstract-admin/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/abysstract/abysstract-admin/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/abysstract/abysstract-admin/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/abysstract/abysstract-admin/compare/v0.5.0...v0.6.0
